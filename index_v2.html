@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Kumar — AI Operations & Delivery Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F1A;
+    --panel:#121826;
+    --panel-2:#161F32;
+    --border:rgba(255,255,255,0.08);
+    --border-2:rgba(255,255,255,0.14);
+    --text:#ECEFF6;
+    --text-muted:#8D97AE;
+    --text-dim:#5C667C;
+    --gold:#E8A33D;
+    --gold-dim:rgba(232,163,61,0.14);
+    --cyan:#4FD1C5;
+    --cyan-dim:rgba(79,209,197,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ambient mesh backdrop */
+  .mesh{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(700px 500px at 15% 8%, rgba(79,209,197,0.09), transparent 60%),
+      radial-gradient(800px 600px at 88% 30%, rgba(232,163,61,0.08), transparent 60%),
+      radial-gradient(900px 700px at 40% 95%, rgba(79,209,197,0.06), transparent 60%);
+    animation: meshShift 26s ease-in-out infinite alternate;
+  }
+  @keyframes meshShift{ 0%{ opacity:0.7; } 100%{ opacity:1; transform:translateY(-14px); } }
+
+  ::selection{ background:var(--gold-dim); color:var(--gold); }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  h1,h2,h3,.display{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.01em; }
+
+  a{ color:inherit; text-decoration:none; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  .cursor-dot, .cursor-ring{
+    position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
+    border-radius:50%; transform:translate(-50%,-50%);
+    transition:opacity .2s;
+  }
+  .cursor-dot{ width:6px; height:6px; background:var(--gold); }
+  .cursor-ring{ width:34px; height:34px; border:1px solid rgba(232,163,61,0.5); transition:width .18s, height .18s, border-color .18s, opacity .2s; }
+  .cursor-ring.hovering{ width:54px; height:54px; border-color:var(--cyan); background:rgba(79,209,197,0.06); }
+  @media (hover:none), (pointer:coarse){ .cursor-dot,.cursor-ring{ display:none; } }
+
+  /* ---------- PROGRESS BAR ---------- */
+  #scroll-progress{
+    position:fixed; top:0; left:0; height:2px; width:0%; z-index:101;
+    background:linear-gradient(90deg,var(--cyan),var(--gold));
+    transition:width .08s linear;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 44px;
+    background:rgba(11,15,26,0.7);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-mark{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:600; font-size:15px; }
+  .nav-mark .dot{ width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold); animation:pulseDot 2.4s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{ box-shadow:0 0 6px var(--gold);} 50%{ box-shadow:0 0 16px var(--gold);} }
+  .nav-links{ display:flex; gap:8px; }
+  .nav-links a{
+    font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);
+    transition:color .2s; padding:8px 12px; border-radius:3px; position:relative;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a.active{ color:var(--gold); }
+  .nav-links a.active::after{
+    content:''; position:absolute; left:12px; right:12px; bottom:1px; height:1px; background:var(--gold);
+  }
+  .nav-toggle{
+    display:none; background:none; border:1px solid var(--border-2); border-radius:3px; width:38px; height:34px;
+    flex-direction:column; align-items:center; justify-content:center; gap:5px; cursor:pointer;
+  }
+  .nav-toggle span{ width:16px; height:1px; background:var(--text); display:block; transition:transform .2s, opacity .2s; }
+  .nav-toggle.open span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal-stagger.in > *{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in > *:nth-child(1){ transition-delay:.03s; }
+  .reveal-stagger.in > *:nth-child(2){ transition-delay:.09s; }
+  .reveal-stagger.in > *:nth-child(3){ transition-delay:.15s; }
+  .reveal-stagger.in > *:nth-child(4){ transition-delay:.21s; }
+  .reveal-stagger.in > *:nth-child(5){ transition-delay:.27s; }
+  .reveal-stagger.in > *:nth-child(6){ transition-delay:.33s; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:140px 44px 60px;
+    overflow:hidden;
+  }
+  #globe-canvas{
+    position:absolute; top:0; right:-6%; height:100%; width:60%;
+    z-index:1;
+    cursor:grab;
+  }
+  #globe-canvas.dragging{ cursor:grabbing; }
+  .hero-inner{ position:relative; z-index:2; max-width:640px; }
+  .hero-inner .eyebrow{ display:block; margin-bottom:22px; opacity:0; animation:fadeUp .7s ease forwards .1s; }
+  .hero-inner h1{
+    font-size:clamp(38px, 5.2vw, 62px);
+    line-height:1.06;
+    font-weight:600;
+    margin-bottom:22px;
+    opacity:0; animation:fadeUp .7s ease forwards .22s;
+  }
+  .hero-inner h1 em{ font-style:normal; color:var(--gold); }
+  .hero-inner p.lede{
+    font-size:17px; line-height:1.65; color:var(--text-muted); max-width:520px; margin-bottom:34px;
+    opacity:0; animation:fadeUp .7s ease forwards .34s;
+  }
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:fadeUp .7s ease forwards .46s; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+
+  .btn{
+    font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:14px 22px; border-radius:2px; transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+    position:relative; overflow:hidden; border:none; cursor:pointer;
+  }
+  .btn-primary{ background:var(--gold); color:#141110; font-weight:500; }
+  .btn-primary:hover{ background:#f3b559; transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(232,163,61,0.5); }
+  .btn-ghost{ border:1px solid var(--border-2); color:var(--text); background:transparent; }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px); }
+  .btn-copied{ background:var(--cyan) !important; color:#0B0F1A !important; }
+
+  .hero-hint{
+    position:relative; z-index:2; margin-top:44px;
+    font-family:'JetBrains Mono'; font-size:11px; color:var(--text-dim); letter-spacing:0.05em;
+    display:flex; align-items:center; gap:8px;
+    opacity:0; animation:fadeUp .7s ease forwards .58s;
+  }
+  .hero-hint .blink{ animation:blink 1.6s ease-in-out infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+  /* ticker */
+  .ticker-wrap{
+    position:relative; z-index:2; margin-top:18px; overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    opacity:0; animation:fadeUp .7s ease forwards .7s;
+  }
+  .ticker{ display:flex; gap:34px; white-space:nowrap; animation:tickerScroll 34s linear infinite; width:max-content; }
+  .ticker span{ font-family:'JetBrains Mono'; font-size:11px; color:var(--text-dim); letter-spacing:0.04em; }
+  .ticker span b{ color:var(--cyan); font-weight:500; }
+  @keyframes tickerScroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* KPI strip */
+  .kpi-strip{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:repeat(5,1fr);
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    margin-top:40px;
+  }
+  .kpi{
+    padding:22px 20px; border-right:1px solid var(--border); transition:background .2s;
+  }
+  .kpi:hover{ background:rgba(255,255,255,0.02); }
+  .kpi:last-child{ border-right:none; }
+  .kpi .num{ font-family:'Space Grotesk'; font-size:26px; font-weight:600; color:var(--gold); display:block; }
+  .kpi .label{ font-family:'JetBrains Mono'; font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:6px; display:block; }
+
+  .scroll-cue{
+    position:absolute; bottom:14px; left:44px; z-index:2;
+    display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono'; font-size:10.5px; color:var(--text-dim);
+  }
+  .scroll-cue .line{ width:1px; height:26px; background:linear-gradient(var(--text-dim),transparent); animation:cueMove 1.8s ease-in-out infinite; }
+  @keyframes cueMove{ 0%{ transform:scaleY(0.4); transform-origin:top;} 50%{ transform:scaleY(1); transform-origin:top;} 100%{ transform:scaleY(0.4); transform-origin:bottom;} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:120px 44px; max-width:1180px; margin:0 auto; position:relative; z-index:1; }
+  .section-head{ margin-bottom:56px; max-width:640px; }
+  .section-head .eyebrow{ margin-bottom:14px; display:block; }
+  .section-head h2{ font-size:clamp(28px,3.4vw,40px); font-weight:600; }
+  .section-head .sub{ margin-top:14px; font-size:15px; color:var(--text-muted); line-height:1.6; max-width:560px; }
+
+  /* ---------- SUMMARY ---------- */
+  #overview .grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:start; }
+  #overview p{ font-size:16px; line-height:1.8; color:var(--text-muted); margin-bottom:18px; }
+  .rail{ border-left:1px solid var(--border); padding-left:28px; display:flex; flex-direction:column; gap:26px; }
+  .rail-item{ transition:transform .2s; }
+  .rail-item:hover{ transform:translateX(4px); }
+  .rail-item .eyebrow{ display:block; margin-bottom:6px; font-size:11px; }
+  .rail-item .val{ font-family:'Space Grotesk'; font-size:17px; font-weight:500; }
+
+  /* ---------- IMPACT / RINGS ---------- */
+  .ring-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .ring-cell{ background:var(--bg); padding:38px 30px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; transition:background .25s; }
+  .ring-cell:hover{ background:var(--panel); }
+  .ring-cell svg{ transform:rotate(-90deg); }
+  .ring-cell .ring-label{ font-family:'Space Grotesk'; font-size:15px; font-weight:600; }
+  .ring-cell .ring-desc{ font-size:13px; color:var(--text-muted); line-height:1.5; }
+  .ring-value{ font-family:'Space Grotesk'; font-size:22px; font-weight:600; fill:var(--text); }
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .process-card{
+    border:1px solid var(--border); border-radius:8px; padding:28px 22px; position:relative;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .process-card:hover{ transform:translateY(-6px); border-color:var(--border-2); box-shadow:0 16px 40px -20px rgba(0,0,0,0.6); }
+  .process-card .pn{ font-family:'JetBrains Mono'; font-size:11px; color:var(--gold); margin-bottom:16px; display:block; }
+  .process-card h4{ font-size:15.5px; margin-bottom:10px; font-weight:600; }
+  .process-card p{ font-size:13px; color:var(--text-muted); line-height:1.6; }
+  .process-card .connector{ position:absolute; top:38px; right:-20px; width:20px; height:1px; background:var(--border); }
+  .process-card:last-child .connector{ display:none; }
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{ position:relative; }
+  .timeline::before{
+    content:''; position:absolute; left:120px; top:8px; bottom:8px; width:1px;
+    background:linear-gradient(var(--border), var(--border-2), var(--border));
+  }
+  .tl-row{ display:grid; grid-template-columns:120px 1fr; gap:0; position:relative; margin-bottom:64px; cursor:pointer; }
+  .tl-row:last-child{ margin-bottom:0; }
+  .tl-date{ font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text-dim); padding-top:2px; text-align:right; padding-right:34px; line-height:1.5; transition:color .2s; }
+  .tl-node{ position:absolute; left:116px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--cyan); transition:all .25s; }
+  .tl-row:hover .tl-node, .tl-row.active .tl-node{ background:var(--cyan); box-shadow:0 0 12px var(--cyan); transform:scale(1.2); }
+  .tl-row:hover .tl-date, .tl-row.active .tl-date{ color:var(--cyan); }
+  .tl-content{ padding-left:34px; }
+  .tl-content h3{ font-size:19px; font-weight:600; margin-bottom:3px; display:flex; align-items:center; gap:10px; }
+  .tl-content .chevron{ font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim); transition:transform .25s; }
+  .tl-row.active .chevron{ transform:rotate(90deg); color:var(--gold); }
+  .tl-content .org{ font-family:'JetBrains Mono'; font-size:12px; color:var(--cyan); margin-bottom:16px; display:block; }
+  .tl-content ul{ list-style:none; display:flex; flex-direction:column; gap:10px; overflow:hidden; max-height:0; transition:max-height .4s ease; }
+  .tl-row.active .tl-content ul{ max-height:600px; }
+  .tl-content li{ font-size:14.5px; line-height:1.65; color:var(--text-muted); padding-left:18px; position:relative; }
+  .tl-content li::before{ content:'—'; position:absolute; left:0; color:var(--text-dim); }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-stack{ display:flex; flex-direction:column; gap:24px; }
+  .project-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:6px;
+    padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:40px;
+    transition:transform .3s, box-shadow .3s, border-color .3s;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .project-card:hover{ border-color:var(--border-2); box-shadow:0 24px 60px -30px rgba(0,0,0,0.7); }
+  .project-card .tag{ font-family:'JetBrains Mono'; font-size:11px; color:var(--gold); border:1px solid var(--gold-dim); background:var(--gold-dim); padding:5px 10px; border-radius:2px; display:inline-block; margin-bottom:18px; }
+  .project-card .tag.cyan{ color:var(--cyan); border-color:var(--cyan-dim); background:var(--cyan-dim); }
+  .project-card h3{ font-size:22px; margin-bottom:14px; }
+  .project-card p{ font-size:14.5px; line-height:1.7; color:var(--text-muted); margin-bottom:12px; }
+  .flow{ display:flex; flex-direction:column; gap:0; justify-content:center; }
+  .flow-step{ display:flex; align-items:center; gap:14px; padding:13px 0; border-bottom:1px dashed var(--border); font-family:'JetBrains Mono'; font-size:12.5px; color:var(--text-muted); transition:color .2s, padding-left .2s; }
+  .flow-step:hover{ color:var(--text); padding-left:6px; }
+  .flow-step:last-child{ border-bottom:none; }
+  .flow-step .n{ width:22px; height:22px; border-radius:50%; border:1px solid var(--cyan); color:var(--cyan); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-filters{ display:flex; gap:10px; margin-bottom:34px; flex-wrap:wrap; }
+  .filter-btn{
+    font-family:'JetBrains Mono'; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:9px 16px; border-radius:20px; border:1px solid var(--border-2); color:var(--text-muted);
+    background:transparent; cursor:pointer; transition:all .2s;
+  }
+  .filter-btn:hover{ color:var(--text); border-color:var(--cyan); }
+  .filter-btn.active{ background:var(--gold); color:#141110; border-color:var(--gold); font-weight:500; }
+  .skill-groups{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .skill-group{ transition:opacity .3s; }
+  .skill-group.hidden{ display:none; }
+  .skill-group h4{ font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--cyan); margin-bottom:18px; }
+  .chip-set{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-size:13px; padding:8px 13px; border:1px solid var(--border); border-radius:20px; color:var(--text-muted); transition:all .2s; }
+  .chip:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:56px; }
+  .ach-cell{ background:var(--bg); padding:32px 28px; transition:background .2s; }
+  .ach-cell:hover{ background:var(--panel); }
+  .ach-cell .num{ font-family:'Space Grotesk'; font-size:30px; font-weight:600; color:var(--gold); display:block; margin-bottom:8px; }
+  .ach-cell .desc{ font-size:13.5px; color:var(--text-muted); line-height:1.5; }
+  .awards{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .award-card{ border:1px solid var(--border); padding:26px 28px; border-radius:6px; display:flex; gap:16px; align-items:flex-start; transition:transform .25s, border-color .25s; }
+  .award-card:hover{ transform:translateY(-4px); border-color:var(--border-2); }
+  .award-card svg{ flex-shrink:0; margin-top:2px; }
+  .award-card h4{ font-size:15.5px; margin-bottom:6px; }
+  .award-card p{ font-size:13.5px; color:var(--text-muted); line-height:1.5; }
+
+  /* ---------- CONTACT ---------- */
+  #contact{ padding-bottom:0; }
+  .contact-panel{
+    border:1px solid var(--border); border-radius:8px; padding:70px 60px;
+    text-align:center; background:radial-gradient(circle at 50% 0%, var(--panel), var(--bg) 70%);
+    position:relative; overflow:hidden;
+  }
+  .contact-panel h2{ font-size:clamp(28px,4vw,44px); margin-bottom:18px; }
+  .contact-panel p{ color:var(--text-muted); font-size:15.5px; margin-bottom:36px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  footer{ text-align:center; padding:40px 44px; font-family:'JetBrains Mono'; font-size:11px; color:var(--text-dim); position:relative; z-index:1; }
+
+  /* scroll to top */
+  #to-top{
+    position:fixed; bottom:26px; right:26px; z-index:90;
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--border-2);
+    background:rgba(18,24,38,0.85); backdrop-filter:blur(8px); color:var(--text);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:0; pointer-events:none; transform:translateY(10px);
+    transition:opacity .25s, transform .25s, border-color .25s;
+  }
+  #to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+  #to-top:hover{ border-color:var(--gold); color:var(--gold); }
+
+  @media (max-width: 980px){
+    .kpi-strip{ grid-template-columns:repeat(2,1fr); }
+    .kpi:nth-child(2){ border-right:none; }
+    #overview .grid{ grid-template-columns:1fr; }
+    .project-card{ grid-template-columns:1fr; }
+    .skill-groups{ grid-template-columns:1fr; }
+    .ach-grid{ grid-template-columns:1fr; }
+    .awards{ grid-template-columns:1fr; }
+    .ring-grid{ grid-template-columns:1fr; }
+    .process-grid{ grid-template-columns:1fr 1fr; }
+    .process-card .connector{ display:none; }
+    #globe-canvas{ width:100%; right:0; opacity:0.35; }
+    .nav-links{
+      position:fixed; top:65px; left:0; right:0; background:rgba(11,15,26,0.98); backdrop-filter:blur(14px);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--border);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .nav-links.open{ max-height:400px; }
+    .nav-links a{ padding:18px 44px; border-bottom:1px solid var(--border); }
+    .nav-toggle{ display:flex; }
+  }
+  @media (max-width:600px){
+    nav{ padding:16px 20px; }
+    .hero{ padding:120px 20px 40px; }
+    section{ padding:80px 20px; }
+    .contact-panel{ padding:50px 24px; }
+    .timeline::before{ left:60px; }
+    .tl-row{ grid-template-columns:60px 1fr; }
+    .tl-node{ left:56px; }
+    .tl-date{ padding-right:16px; font-size:10.5px; }
+    .kpi-strip{ grid-template-columns:1fr 1fr; }
+    .process-grid{ grid-template-columns:1fr; }
+    .scroll-cue{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mesh"></div>
+<div id="scroll-progress"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-mark"><span class="dot"></span> VISHAL KUMAR</div>
+  <div class="nav-links" id="nav-links">
+    <a href="#overview" data-nav>Overview</a>
+    <a href="#impact" data-nav>Impact</a>
+    <a href="#experience" data-nav>Experience</a>
+    <a href="#projects" data-nav>Projects</a>
+    <a href="#skills" data-nav>Skills</a>
+    <a href="#achievements" data-nav>Achievements</a>
+    <a href="#contact" data-nav>Contact</a>
+  </div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas id="globe-canvas"></canvas>
+  <div class="hero-inner">
+    <span class="eyebrow">AI Operations & Global Delivery Lead</span>
+    <h1>Keeping <em>12+ AI programs</em> in sync across 13 countries — with zero SLA breaches.</h1>
+    <p class="lede">I'm Vishal Kumar. I lead delivery for a $100K+ MRR portfolio of enterprise AI and retail-audit projects at ParallelDots, coordinating AI, Operations, QA and client teams across Europe and North America for British American Tobacco.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#experience">View my delivery record</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="hero-hint"><span class="blink">◎</span>&nbsp; drag the globe — hover a node to see the market</div>
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker"></div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><span class="num" data-count="100" data-prefix="$" data-suffix="K+">$0</span><span class="label">Monthly recurring revenue managed</span></div>
+    <div class="kpi"><span class="num" data-count="12" data-suffix="+">0</span><span class="label">Concurrent projects delivered</span></div>
+    <div class="kpi"><span class="num" data-count="13" data-suffix="+">0</span><span class="label">Countries coordinated</span></div>
+    <div class="kpi"><span class="num">75→98%</span><span class="label">AI / OCR accuracy improved</span></div>
+    <div class="kpi"><span class="num" data-count="0">0</span><span class="label">SLA breaches on change requests</span></div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> SCROLL</div>
+</section>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="grid reveal">
+    <div>
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow">Overview</span>
+        <h2>Operations leadership built for AI delivery at scale.</h2>
+      </div>
+      <p>I'm a project and AI operations professional with 4+ years delivering enterprise AI/SaaS and retail-technology programs across global markets. Today I lead a portfolio of 12+ concurrent international projects spanning 13+ countries — representing over $100K in monthly recurring revenue for British American Tobacco, delivered through ParallelDots' ShelfWatch platform.</p>
+      <p>My work sits at the intersection of client delivery, Agile execution, and cross-functional coordination — translating business requirements from international stakeholders into execution plans that AI, Operations, QA and Client Management teams can actually run against. I track what matters through Power BI and Zoho dashboards, and I've used that visibility to drive AI/OCR accuracy from 75% to 98% and hold change-management delivery to zero SLA breaches.</p>
+    </div>
+    <div class="rail">
+      <div class="rail-item"><span class="eyebrow">Based in</span><span class="val">Kanpur, Uttar Pradesh, India</span></div>
+      <div class="rail-item"><span class="eyebrow">Current role</span><span class="val">AI Specialist Lead & Project Lead, ParallelDots Technology</span></div>
+      <div class="rail-item"><span class="eyebrow">Client coverage</span><span class="val">Europe & North America, 13+ markets</span></div>
+      <div class="rail-item"><span class="eyebrow">Core tools</span><span class="val">Power BI · Zoho · Salesforce · Jira · Python</span></div>
+      <div class="rail-item"><span class="eyebrow">Education</span><span class="val">B.Sc., Kanpur University — Data Analytics Certification</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section id="impact">
+  <div class="section-head reveal">
+    <span class="eyebrow">Impact</span>
+    <h2>What that leadership actually moved.</h2>
+    <p class="sub">Three numbers I track most closely — accuracy, reliability, and the scale of what's running at once.</p>
+  </div>
+  <div class="ring-grid reveal-stagger">
+    <div class="ring-cell">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+        <circle class="ring-progress" data-pct="98" cx="70" cy="70" r="60" fill="none" stroke="#E8A33D" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377"/>
+        <text x="70" y="76" text-anchor="middle" class="ring-value">98%</text>
+      </svg>
+      <span class="ring-label">AI / OCR Accuracy</span>
+      <span class="ring-desc">Improved from a 75% baseline through QA and workflow optimization — a 23-point gain.</span>
+    </div>
+    <div class="ring-cell">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+        <circle class="ring-progress" data-pct="100" cx="70" cy="70" r="60" fill="none" stroke="#4FD1C5" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377"/>
+        <text x="70" y="76" text-anchor="middle" class="ring-value">100%</text>
+      </svg>
+      <span class="ring-label">SLA Adherence</span>
+      <span class="ring-desc">Zero SLA breaches across every client change-management request I've delivered.</span>
+    </div>
+    <div class="ring-cell">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+        <circle class="ring-progress" data-pct="92" cx="70" cy="70" r="60" fill="none" stroke="#E8A33D" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377"/>
+        <text x="70" y="76" text-anchor="middle" class="ring-value">12+</text>
+      </svg>
+      <span class="ring-label">Concurrent Projects</span>
+      <span class="ring-desc">Running in parallel across 13+ markets, on a single $100K+ MRR portfolio.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="section-head reveal">
+    <span class="eyebrow">How I Work</span>
+    <h2>My operating rhythm on every portfolio.</h2>
+    <p class="sub">The same four-step loop, run continuously across 12+ projects — not sequential phases, a cycle.</p>
+  </div>
+  <div class="process-grid reveal-stagger">
+    <div class="process-card"><span class="pn">01 · TRANSLATE</span><h4>Turn requirements into a plan</h4><p>Sit with international stakeholders, pull out what they actually need, and convert it into an execution plan AI, Ops and QA teams can run against.</p><div class="connector"></div></div>
+    <div class="process-card"><span class="pn">02 · COORDINATE</span><h4>Move it across teams</h4><p>Act as the delivery interface between clients and AI, Operations, QA and Client Management — keeping every workstream moving in parallel.</p><div class="connector"></div></div>
+    <div class="process-card"><span class="pn">03 · TRACK</span><h4>Watch it in the dashboard</h4><p>Monitor delivery health, KPIs and quality metrics in Power BI and Zoho, so priority calls are made on data, not instinct.</p><div class="connector"></div></div>
+    <div class="process-card"><span class="pn">04 · UNBLOCK</span><h4>Clear what's in the way</h4><p>Spot blockers early, coordinate the fix across teams, and protect the SLA — this is the step that keeps the zero-breach record intact.</p></div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="section-head reveal">
+    <span class="eyebrow">Experience</span>
+    <h2>Four years, one company, four escalations in scope.</h2>
+    <p class="sub">Click a role to expand it.</p>
+  </div>
+  <div class="timeline reveal">
+
+    <div class="tl-row active" data-row>
+      <div class="tl-date">JUN 2025<br>— PRESENT</div>
+      <div class="tl-node"></div>
+      <div class="tl-content">
+        <h3>AI Specialist Lead & Project Lead <span class="chevron">▸</span></h3>
+        <span class="org">ParallelDots Technology Pvt. Ltd.</span>
+        <ul>
+          <li>Own delivery across 12+ concurrent AI and retail-audit projects spanning 13+ international markets, aligning client requirements, technical execution and timelines.</li>
+          <li>Manage $100K+ in monthly recurring revenue across the BAT project portfolio, maintaining continuity across parallel workstreams.</li>
+          <li>Lead end-to-end enterprise onboarding onto the ShelfWatch SaaS platform — requirements, configuration, testing, delivery and stakeholder communication.</li>
+          <li>Drive client change requests from clarification through delivery with zero SLA breaches, and lead Salesforce integration to automate workflow.</li>
+          <li>Mentor junior team members and manage stakeholder communication across Europe and North America.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-row" data-row>
+      <div class="tl-date">SEP 2024<br>— JUN 2025</div>
+      <div class="tl-node"></div>
+      <div class="tl-content">
+        <h3>AI Specialist Lead <span class="chevron">▸</span></h3>
+        <span class="org">ParallelDots Technology Pvt. Ltd.</span>
+        <ul>
+          <li>Led AI operations and QA activities for international AI/retail-audit programs, coordinating client-facing and technical teams.</li>
+          <li>Monitored project KPIs and quality metrics to identify operational gaps and improvement opportunities.</li>
+          <li>Supported resource planning and Agile process improvement across concurrent project activity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-row" data-row>
+      <div class="tl-date">OCT 2022<br>— SEP 2024</div>
+      <div class="tl-node"></div>
+      <div class="tl-content">
+        <h3>Associate Project Coordinator & AI Specialist <span class="chevron">▸</span></h3>
+        <span class="org">ParallelDots Technology Pvt. Ltd.</span>
+        <ul>
+          <li>Coordinated AI and retail-audit projects across global markets — timelines, deliverables, documentation and stakeholder communication.</li>
+          <li>Improved AI/OCR process accuracy from 75% to 98% through QA and workflow optimization initiatives.</li>
+          <li>Built and maintained operational reports and dashboards using Jira, Excel and Google Workspace.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-row" data-row>
+      <div class="tl-date">JUN 2022<br>— OCT 2022</div>
+      <div class="tl-node"></div>
+      <div class="tl-content">
+        <h3>Data Annotator <span class="chevron">▸</span></h3>
+        <span class="org">ParallelDots Technology Pvt. Ltd.</span>
+        <ul>
+          <li>Performed data annotation and quality validation for AI/ML model-training initiatives.</li>
+          <li>Built the foundational understanding of AI/ML workflows and data quality that later supported the move into AI operations and project leadership.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="section-head reveal">
+    <span class="eyebrow">Projects</span>
+    <h2>Two workstreams I own end to end.</h2>
+  </div>
+  <div class="projects-stack">
+    <div class="project-card reveal tilt-card">
+      <div>
+        <span class="tag">Python</span>
+        <h3>KPI Accuracy Reporting Automation</h3>
+        <p>A Python workflow that retrieves project data, generates accuracy reports, flags performance gaps, builds PowerPoint summaries and distributes them to the Data Science team — removing a repetitive manual reporting cycle.</p>
+        <p>Tested and hardened across scenarios with AI coding assistants (ChatGPT, Gemini, Claude) to troubleshoot defects and improve reliability before rollout.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span> Retrieve project data</div>
+        <div class="flow-step"><span class="n">2</span> Generate accuracy reports</div>
+        <div class="flow-step"><span class="n">3</span> Identify performance gaps</div>
+        <div class="flow-step"><span class="n">4</span> Build PowerPoint summary</div>
+        <div class="flow-step"><span class="n">5</span> Distribute to Data Science team</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal tilt-card">
+      <div>
+        <span class="tag cyan">SaaS Delivery</span>
+        <h3>Enterprise Onboarding — ShelfWatch Platform</h3>
+        <p>End-to-end onboarding of enterprise clients onto ParallelDots' ShelfWatch SaaS platform for retail-audit and shelf-monitoring use cases — the same motion I now run across 12+ live accounts.</p>
+        <p>Own every stage: requirements gathering, platform configuration, testing, go-live delivery and ongoing stakeholder communication with international teams.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span> Gather client requirements</div>
+        <div class="flow-step"><span class="n">2</span> Configure ShelfWatch platform</div>
+        <div class="flow-step"><span class="n">3</span> Test against client workflows</div>
+        <div class="flow-step"><span class="n">4</span> Deliver and go live</div>
+        <div class="flow-step"><span class="n">5</span> Maintain stakeholder alignment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="section-head reveal">
+    <span class="eyebrow">Skills</span>
+    <h2>What I run projects on.</h2>
+  </div>
+  <div class="skill-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="delivery">Delivery & Execution</button>
+    <button class="filter-btn" data-filter="leadership">Stakeholder & Leadership</button>
+    <button class="filter-btn" data-filter="ai">AI, Data & Tools</button>
+  </div>
+  <div class="skill-groups reveal-stagger">
+    <div class="skill-group" data-group="delivery">
+      <h4>Delivery & Execution</h4>
+      <div class="chip-set">
+        <span class="chip">End-to-End Project Delivery</span>
+        <span class="chip">Agile / Scrum</span>
+        <span class="chip">Scope & Change Management</span>
+        <span class="chip">Risk & Issue Management</span>
+        <span class="chip">SLA & KPI Management</span>
+        <span class="chip">Dependency Coordination</span>
+      </div>
+    </div>
+    <div class="skill-group" data-group="leadership">
+      <h4>Stakeholder & Leadership</h4>
+      <div class="chip-set">
+        <span class="chip">Enterprise Client Management</span>
+        <span class="chip">Cross-Functional Leadership</span>
+        <span class="chip">Executive Reporting</span>
+        <span class="chip">Client Onboarding</span>
+        <span class="chip">Escalation Management</span>
+        <span class="chip">Team Mentoring</span>
+      </div>
+    </div>
+    <div class="skill-group" data-group="ai">
+      <h4>AI, Data & Tools</h4>
+      <div class="chip-set">
+        <span class="chip">AI/ML Project Operations</span>
+        <span class="chip">AI & OCR Workflows</span>
+        <span class="chip">SaaS Platform Delivery</span>
+        <span class="chip">Power BI</span>
+        <span class="chip">Salesforce</span>
+        <span class="chip">Jira</span>
+        <span class="chip">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section id="achievements">
+  <div class="section-head reveal">
+    <span class="eyebrow">Achievements</span>
+    <h2>The numbers behind the title.</h2>
+  </div>
+  <div class="ach-grid reveal-stagger">
+    <div class="ach-cell"><span class="num">$100K+ MRR</span><span class="desc">Managed across 12+ concurrent international projects.</span></div>
+    <div class="ach-cell"><span class="num">13+ markets</span><span class="desc">Enterprise AI/SaaS delivery across Europe and North America.</span></div>
+    <div class="ach-cell"><span class="num">75% → 98%</span><span class="desc">AI/OCR accuracy improved by 23 points through QA and workflow work.</span></div>
+    <div class="ach-cell"><span class="num">Zero</span><span class="desc">SLA breaches across every managed change-management request.</span></div>
+    <div class="ach-cell"><span class="num">Salesforce</span><span class="desc">Integration led to automate workflow and improve visibility.</span></div>
+    <div class="ach-cell"><span class="num">Python</span><span class="desc">Reporting automation built to cut manual effort on KPI reports.</span></div>
+  </div>
+  <div class="awards reveal-stagger">
+    <div class="award-card">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"/></svg>
+      <div><h4>Raising Rookie Award</h4><p>ParallelDots — recognized for AI optimization, KPI improvement and operational excellence.</p></div>
+    </div>
+    <div class="award-card">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4FD1C5" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"/></svg>
+      <div><h4>Execution Excellence Award</h4><p>ParallelDots — recognized for consistent execution and delivery performance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="contact-panel reveal">
+    <span class="eyebrow">Contact</span>
+    <h2 style="margin-top:14px;">Let's talk about your delivery.</h2>
+    <p>Open to AI operations, project and program leadership roles. Based in Kanpur, working across time zones.</p>
+    <div class="contact-links">
+      <button class="btn btn-primary" id="copy-email">vkkumar78604@gmail.com</button>
+      <a class="btn btn-ghost" href="tel:+916386550441">+91 63865 50441</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/vishalkumar" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>Vishal Kumar — Kanpur, Uttar Pradesh, India · Built as an interactive portfolio</footer>
+
+<button id="to-top" aria-label="Scroll to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===================== GLOBAL UI: cursor, progress, nav, reveal ===================== */
+(function(){
+  const isCoarse = window.matchMedia('(hover:none), (pointer:coarse)').matches;
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if(!isCoarse){
+    let rx=0, ry=0, tx=0, ty=0;
+    window.addEventListener('mousemove', e=>{
+      dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px';
+      tx = e.clientX; ty = e.clientY;
+    });
+    function loop(){ rx += (tx-rx)*0.18; ry += (ty-ry)*0.18; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); }
+    loop();
+    document.querySelectorAll('a, button, .chip, .tl-row, .flow-step, .kpi, .rail-item').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> ring.classList.add('hovering'));
+      el.addEventListener('mouseleave', ()=> ring.classList.remove('hovering'));
+    });
+  }
+
+  // scroll progress
+  const bar = document.getElementById('scroll-progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = scrolled + '%';
+    document.getElementById('to-top').classList.toggle('show', h.scrollTop > 700);
+  }
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+  document.getElementById('to-top').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // nav mobile toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  navToggle.addEventListener('click', ()=>{
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
+    navToggle.classList.remove('open'); navLinks.classList.remove('open');
+  }));
+
+  // active nav link on scroll
+  const navAnchors = document.querySelectorAll('[data-nav]');
+  const sections = Array.from(navAnchors).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function updateActiveNav(){
+    let current = sections[0];
+    const y = window.scrollY + 140;
+    sections.forEach(s => { if(s.offsetTop <= y) current = s; });
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+current.id));
+  }
+  window.addEventListener('scroll', updateActiveNav);
+  updateActiveNav();
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+  }, { threshold:0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // KPI count-up
+  const kpiEls = document.querySelectorAll('.kpi .num[data-count]');
+  let counted = false;
+  function runCount(){
+    if(counted) return; counted = true;
+    kpiEls.forEach(el=>{
+      const target = parseInt(el.dataset.count, 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const dur = 1200;
+      const start = performance.now();
+      function step(now){
+        const p = Math.min(1, (now-start)/dur);
+        const eased = 1 - Math.pow(1-p, 3);
+        const val = Math.round(target * eased);
+        el.textContent = prefix + val + suffix;
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  const heroKpi = document.querySelector('.kpi-strip');
+  const kpiIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e => { if(e.isIntersecting){ runCount(); kpiIO.disconnect(); } });
+  }, { threshold:0.4 });
+  kpiIO.observe(heroKpi);
+
+  // impact rings animate on scroll
+  const rings = document.querySelectorAll('.ring-progress');
+  const ringIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const c = e.target;
+        const pct = parseFloat(c.dataset.pct);
+        const circumference = 2 * Math.PI * 60;
+        const offset = circumference - (pct/100)*circumference;
+        c.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)';
+        requestAnimationFrame(()=> c.style.strokeDashoffset = offset);
+        ringIO.unobserve(c);
+      }
+    });
+  }, { threshold:0.4 });
+  rings.forEach(r => ringIO.observe(r));
+
+  // timeline expand/collapse
+  document.querySelectorAll('[data-row]').forEach(row=>{
+    row.addEventListener('click', ()=>{
+      const wasActive = row.classList.contains('active');
+      document.querySelectorAll('[data-row]').forEach(r => r.classList.remove('active'));
+      if(!wasActive) row.classList.add('active');
+    });
+  });
+
+  // skills filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const groups = document.querySelectorAll('.skill-group');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      groups.forEach(g => g.classList.toggle('hidden', f !== 'all' && g.dataset.group !== f));
+    });
+  });
+
+  // copy email
+  const copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', ()=>{
+    navigator.clipboard.writeText('vkkumar78604@gmail.com').then(()=>{
+      const original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied ✓';
+      copyBtn.classList.add('btn-copied');
+      setTimeout(()=>{ copyBtn.textContent = original; copyBtn.classList.remove('btn-copied'); }, 1800);
+    }).catch(()=>{ window.location.href = 'mailto:vkkumar78604@gmail.com'; });
+  });
+
+  // ticker content
+  const markets = ["United States","Canada","United Kingdom","Germany","France","Netherlands","Belgium","Switzerland","Spain","Italy","Poland","Romania","Sweden"];
+  const tickerEl = document.getElementById('ticker');
+  const items = markets.map(m => `<span>● <b>${m}</b></span>`).join('');
+  tickerEl.innerHTML = items + items;
+
+  // tilt card effect
+  document.querySelectorAll('.tilt-card').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'perspective(900px) rotateY(0) rotateX(0)'; });
+  });
+})();
+
+/* ===================== GLOBE ===================== */
+(function(){
+  const canvas = document.getElementById('globe-canvas');
+  if(!canvas || typeof THREE === 'undefined') return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let width = canvas.clientWidth, height = canvas.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(width, height, false);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width/height, 0.1, 100);
+  camera.position.set(0, 0, 7.6);
+
+  // starfield
+  const starGeo = new THREE.BufferGeometry();
+  const starPositions = [];
+  for(let i=0;i<420;i++){
+    starPositions.push((Math.random()-0.5)*30,(Math.random()-0.5)*30,(Math.random()-0.5)*20 - 4);
+  }
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPositions,3));
+  const starMat = new THREE.PointsMaterial({ color:0x2C3B57, size:0.02, transparent:true, opacity:0.5 });
+  scene.add(new THREE.Points(starGeo, starMat));
+
+  const globeGroup = new THREE.Group();
+  scene.add(globeGroup);
+
+  const RADIUS = 2.15;
+  const dotGeo = new THREE.BufferGeometry();
+  const dotPositions = [];
+  const latSteps = 24, lonSteps = 48;
+  for(let i=0;i<=latSteps;i++){
+    const lat = (i/latSteps) * Math.PI - Math.PI/2;
+    for(let j=0;j<lonSteps;j++){
+      const lon = (j/lonSteps) * Math.PI * 2;
+      const x = RADIUS * Math.cos(lat) * Math.cos(lon);
+      const y = RADIUS * Math.sin(lat);
+      const z = RADIUS * Math.cos(lat) * Math.sin(lon);
+      dotPositions.push(x,y,z);
+    }
+  }
+  dotGeo.setAttribute('position', new THREE.Float32BufferAttribute(dotPositions,3));
+  const dotMat = new THREE.PointsMaterial({ color:0x2C3B57, size:0.028, transparent:true, opacity:0.85 });
+  const dotSphere = new THREE.Points(dotGeo, dotMat);
+  globeGroup.add(dotSphere);
+
+  const coreGeo = new THREE.SphereGeometry(RADIUS*0.985, 48, 48);
+  const coreMat = new THREE.MeshBasicMaterial({ color:0x0B0F1A, transparent:true, opacity:0.9 });
+  globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+  function latLonToVec3(lat, lon, r){
+    const phi = (90 - lat) * (Math.PI/180);
+    const theta = (lon + 180) * (Math.PI/180);
+    return new THREE.Vector3(
+      -r * Math.sin(phi) * Math.cos(theta),
+       r * Math.cos(phi),
+       r * Math.sin(phi) * Math.sin(theta)
+    );
+  }
+
+  const HUB = { name:"Kanpur, India — Delivery HQ", lat:26.45, lon:80.33 };
+  const MARKETS = [
+    { name:"United States", lat:40.71, lon:-74.0 },
+    { name:"Canada", lat:43.65, lon:-79.38 },
+    { name:"United Kingdom", lat:51.5, lon:-0.12 },
+    { name:"Germany", lat:52.52, lon:13.4 },
+    { name:"France", lat:48.86, lon:2.35 },
+    { name:"Netherlands", lat:52.37, lon:4.9 },
+    { name:"Belgium", lat:50.85, lon:4.35 },
+    { name:"Switzerland", lat:47.37, lon:8.54 },
+    { name:"Spain", lat:40.42, lon:-3.7 },
+    { name:"Italy", lat:41.9, lon:12.49 },
+    { name:"Poland", lat:52.23, lon:21.0 },
+    { name:"Romania", lat:44.43, lon:26.1 },
+    { name:"Sweden", lat:59.33, lon:18.06 }
+  ];
+
+  const markerMeshes = [];
+  const ringMeshes = [];
+  const markerGeo = new THREE.SphereGeometry(0.045, 12, 12);
+
+  function addMarker(m, color, isHub){
+    const pos = latLonToVec3(m.lat, m.lon, RADIUS + (isHub?0.02:0.015));
+    const mat = new THREE.MeshBasicMaterial({ color });
+    const mesh = new THREE.Mesh(markerGeo, mat);
+    mesh.position.copy(pos);
+    mesh.userData = { name:m.name, isHub: !!isHub, baseColor:color };
+    globeGroup.add(mesh);
+    markerMeshes.push(mesh);
+
+    const ringGeo = new THREE.RingGeometry(isHub?0.075:0.06, isHub?0.095:0.075, 24);
+    const ringMat = new THREE.MeshBasicMaterial({ color, transparent:true, opacity:0.55, side:THREE.DoubleSide });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.copy(pos);
+    ring.lookAt(pos.clone().multiplyScalar(2));
+    globeGroup.add(ring);
+    ringMeshes.push(ring);
+    return pos;
+  }
+
+  const hubPos = addMarker(HUB, 0xE8A33D, true);
+  const marketPositions = MARKETS.map(m => ({ m, pos: addMarker(m, 0x4FD1C5, false) }));
+
+  function makeArc(a, b){
+    const mid = a.clone().add(b).multiplyScalar(0.5);
+    mid.setLength(RADIUS * 1.45);
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+    const pts = curve.getPoints(48);
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color:0x4FD1C5, transparent:true, opacity:0.32 });
+    return new THREE.Line(geo, mat);
+  }
+  marketPositions.forEach(({pos}) => globeGroup.add(makeArc(hubPos, pos)));
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+  // click ripple pulses
+  const ripples = [];
+  function spawnRipple(pos, color){
+    const geo = new THREE.RingGeometry(0.04, 0.06, 24);
+    const mat = new THREE.MeshBasicMaterial({ color, transparent:true, opacity:0.8, side:THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.copy(pos);
+    mesh.lookAt(pos.clone().multiplyScalar(2));
+    globeGroup.add(mesh);
+    ripples.push({ mesh, life:0 });
+  }
+
+  let isDragging = false;
+  let prevX = 0, prevY = 0;
+  let velX = 0.0018;
+  let lastInteraction = Date.now();
+  let mouseNDCGlobal = { x:0, y:0 };
+  let hasMoved = false;
+
+  function pointerDown(x,y){ isDragging = true; prevX = x; prevY = y; canvas.classList.add('dragging'); lastInteraction = Date.now(); hasMoved=false; }
+  function pointerMove(x,y){
+    if(!isDragging) return;
+    hasMoved = true;
+    const dx = x - prevX, dy = y - prevY;
+    globeGroup.rotation.y += dx * 0.005;
+    globeGroup.rotation.x += dy * 0.005;
+    globeGroup.rotation.x = Math.max(-1.1, Math.min(1.1, globeGroup.rotation.x));
+    velX = dx * 0.0004;
+    prevX = x; prevY = y;
+    lastInteraction = Date.now();
+  }
+  function pointerUp(clientX, clientY){
+    isDragging = false; canvas.classList.remove('dragging');
+    if(!hasMoved && hovered){
+      spawnRipple(hovered.position.clone(), hovered.userData.baseColor);
+    }
+  }
+
+  canvas.addEventListener('mousedown', e => pointerDown(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e => { pointerMove(e.clientX, e.clientY); handleHover(e.clientX, e.clientY); });
+  window.addEventListener('mouseup', e => pointerUp(e.clientX, e.clientY));
+  canvas.addEventListener('touchstart', e => { const t=e.touches[0]; pointerDown(t.clientX, t.clientY); }, {passive:true});
+  canvas.addEventListener('touchmove', e => { const t=e.touches[0]; pointerMove(t.clientX, t.clientY); }, {passive:true});
+  canvas.addEventListener('touchend', () => pointerUp());
+
+  const tooltip = document.createElement('div');
+  tooltip.style.cssText = 'position:fixed;pointer-events:none;z-index:200;background:#121826;border:1px solid rgba(255,255,255,0.14);color:#ECEFF6;font-family:JetBrains Mono,monospace;font-size:12px;padding:7px 12px;border-radius:3px;opacity:0;transition:opacity .15s;white-space:nowrap;';
+  document.body.appendChild(tooltip);
+
+  const raycaster = new THREE.Raycaster();
+  const mouseNDC = new THREE.Vector2();
+  let hovered = null;
+
+  function handleHover(clientX, clientY){
+    mouseNDCGlobal.x = (clientX / window.innerWidth) * 2 - 1;
+    mouseNDCGlobal.y = -(clientY / window.innerHeight) * 2 + 1;
+    const rect = canvas.getBoundingClientRect();
+    if(clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom){
+      if(hovered){ hovered.scale.set(1,1,1); hovered=null; }
+      tooltip.style.opacity = 0;
+      return;
+    }
+    mouseNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    mouseNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouseNDC, camera);
+    const hits = raycaster.intersectObjects(markerMeshes);
+    if(hits.length){
+      const obj = hits[0].object;
+      if(hovered !== obj){
+        if(hovered) hovered.scale.set(1,1,1);
+        hovered = obj;
+        hovered.scale.set(1.8,1.8,1.8);
+      }
+      tooltip.textContent = (obj.userData.isHub ? '★ ' : '● ') + obj.userData.name;
+      tooltip.style.left = (clientX + 16) + 'px';
+      tooltip.style.top = (clientY - 10) + 'px';
+      tooltip.style.opacity = 1;
+      tooltip.style.color = obj.userData.isHub ? '#E8A33D' : '#4FD1C5';
+      tooltip.style.borderColor = obj.userData.isHub ? 'rgba(232,163,61,0.4)' : 'rgba(79,209,197,0.4)';
+      canvas.classList.add('dragging');
+      if(!isDragging) canvas.classList.remove('dragging');
+    } else {
+      if(hovered){ hovered.scale.set(1,1,1); hovered = null; }
+      tooltip.style.opacity = 0;
+    }
+  }
+
+  function resize(){
+    width = canvas.clientWidth; height = canvas.clientHeight;
+    if(width===0||height===0) return;
+    camera.aspect = width/height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const idle = Date.now() - lastInteraction > 900;
+    if(!prefersReduced){
+      if(idle && !isDragging){ globeGroup.rotation.y += 0.0016; }
+      else if(!isDragging){ globeGroup.rotation.y += velX; velX *= 0.94; }
+
+      // subtle camera parallax toward mouse
+      camera.position.x += (mouseNDCGlobal.x*0.5 - camera.position.x) * 0.02;
+      camera.position.y += (mouseNDCGlobal.y*0.3 - camera.position.y) * 0.02;
+      camera.lookAt(0,0,0);
+    }
+
+    for(let i=ripples.length-1;i>=0;i--){
+      const r = ripples[i];
+      r.life += 0.02;
+      const s = 1 + r.life*6;
+      r.mesh.scale.set(s,s,s);
+      r.mesh.material.opacity = Math.max(0, 0.8 - r.life*1.1);
+      if(r.life > 1){ globeGroup.remove(r.mesh); ripples.splice(i,1); }
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
